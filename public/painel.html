@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | PingAlert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container-painel">
+        <header class="cabecalho-painel">
+            <div>
+                <h2>PingAlert</h2>
+                <p id="saudacao-usuario">Carregando usuário...</p>
+            </div>
+            <button id="botao-sair" class="botao-secundario">Sair</button>
+        </header>
+
+        <main class="conteudo-painel">
+            <div class="topo-lista">
+                <h3>Seus Sites Monitorados</h3>
+                <button id="botao-novo-site">+ Adicionar Site</button>
+            </div>
+
+            <div id="lista-de-sites" class="grade-sites">
+                <p class="mensagem-vazia">Buscando dados no servidor...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Novo Site -->
+    <div id="modal-novo-site" class="escondido modal-overlay">
+        <div class="modal-conteudo cartao-site">
+            <h3>Adicionar Novo Site</h3>
+            <form id="formulario-novo-site">
+                <div class="grupo-input">
+                    <label for="nome-site">Nome (ex: Padaria Central)</label>
+                    <input type="text" id="nome-site" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="url-site">URL (ex: https://site.com)</label>
+                    <input type="url" id="url-site" required>
+                </div>
+                <div class="botoes-modal">
+                    <button type="button" id="botao-cancelar" class="botao-secundario">Cancelar</button>
+                    <button type="submit" id="botao-salvar-site">Salvar Site</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/painel.js"></script>
+</body>
+
+</html>
